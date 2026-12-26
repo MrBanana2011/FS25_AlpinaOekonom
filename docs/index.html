@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alpina Oekonom, Mod für den Landwirtschafts-Simulator 25</title>
+<meta name="description" content="Der kleine Schweizer Traktor von 1955 mit vier Heugeräten. Trailer ansehen und Mod kostenlos herunterladen.">
+<meta property="og:title" content="Alpina Oekonom für den Landwirtschafts-Simulator 25">
+<meta property="og:description" content="Trailer ansehen und Mod kostenlos herunterladen.">
+<meta property="og:image" content="https://mrbanana2011.github.io/FS25_AlpinaOekonom/trailer.jpg">
+<meta name="theme-color" content="#0b1412">
+<style>
+:root{--nacht:#0b1412;--creme:#f6edd6;--gruen:#1a9462;--rot:#e33a2e;--grau:#a9bbb2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--nacht);color:var(--creme);font:18px/1.6 Bahnschrift,"DIN Alternate","Segoe UI",system-ui,sans-serif}
+a{color:inherit}
+.kino{position:relative;background:#000;width:100%;max-width:calc(88vh*2.388);margin:auto;aspect-ratio:1920/804}
+video{display:block;width:100%;height:100%;background:#000}
+.start{position:absolute;inset:0;border:0;padding:0;width:100%;cursor:pointer;background:none;display:grid;place-items:center}
+.start[hidden]{display:none}
+.start span{width:clamp(64px,10vw,132px);aspect-ratio:1;border-radius:50%;background:var(--rot);display:grid;place-items:center;box-shadow:0 0 0 10px #f6edd62e;transition:transform .2s}
+.start:hover span{transform:scale(1.08)}
+.start svg{width:42%;margin-left:8%}
+:focus-visible{outline:4px solid var(--creme);outline-offset:4px}
+main{max-width:1100px;margin:auto;padding:22px 16px 56px}
+.status{min-height:1.6em;margin:0 0 18px;color:var(--grau);font-size:16px}
+main img{display:block;width:100%;height:auto;border-radius:12px}
+.laden{display:block;border-radius:22px;transition:transform .15s}
+.laden:hover{transform:translateY(-3px)}
+.armaturen{margin-top:26px}
+.bilder{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:26px}
+figure{margin:0}
+figcaption{padding:8px 2px 4px;color:var(--grau);font-size:16px;line-height:1.4}
+h2{font-size:clamp(26px,4vw,38px);line-height:1.15;margin:52px 0 12px;font-weight:600}
+ol{padding-left:1.3em;margin:0;max-width:62ch}
+li{margin:.45em 0}
+code{font:.92em Consolas,Menlo,monospace;background:#1b2b26;padding:.12em .4em;border-radius:5px;overflow-wrap:anywhere}
+footer{margin-top:52px;padding-top:20px;border-top:1px solid #2a3b35;color:var(--grau);font-size:15px}
+@media (max-width:620px){.bilder{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="kino">
+  <video id="film" controls playsinline preload="metadata" poster="trailer.jpg" src="trailer.mp4"></video>
+  <button class="start" id="start" aria-label="Trailer abspielen"><span><svg viewBox="0 0 24 24" fill="#fffaf0" aria-hidden="true"><path d="M4 2.5v19L21 12z"/></svg></span></button>
+</div>
+<main>
+  <p class="status" id="status" role="status"></p>
+  <a class="laden" href="https://github.com/MrBanana2011/FS25_AlpinaOekonom/releases/latest/download/FS25_AlpinaOekonom.zip"><img src="download.svg" width="1280" height="216" alt="Neuste Version herunterladen: FS25_AlpinaOekonom.zip"></a>
+  <img class="armaturen" src="armaturen.svg" width="1280" height="460" alt="Höchsttempo 30 km/h, 50 PS aus vier Zylindern, Baujahr 1955">
+
+  <h2>Vier Heugeräte sind dabei</h2>
+  <div class="bilder">
+    <figure><img src="maehwerk.jpg" width="1280" height="536" loading="lazy" alt="Trommelmähwerk 165"><figcaption>Trommelmähwerk 165</figcaption></figure>
+    <figure><img src="wender.jpg" width="1280" height="536" loading="lazy" alt="Kreiselwender 270"><figcaption>Kreiselwender 270</figcaption></figure>
+    <figure><img src="schwader.jpg" width="1280" height="536" loading="lazy" alt="Sternradrechen 250"><figcaption>Sternradrechen 250</figcaption></figure>
+    <figure><img src="ladewagen.jpg" width="1280" height="536" loading="lazy" alt="Ladewagen 75"><figcaption>Ladewagen 75</figcaption></figure>
+  </div>
+
+  <h2>So kommt er ins Spiel</h2>
+  <ol>
+    <li>Oben <code>FS25_AlpinaOekonom.zip</code> herunterladen und nicht entpacken.</li>
+    <li>Die Datei nach <code>Dokumente\My Games\FarmingSimulator2025\mods</code> legen.</li>
+    <li>Im Spiel den Mod anhaken und im Shop bei der Marke Alpina kaufen.</li>
+  </ol>
+
+  <footer><a href="https://github.com/MrBanana2011/FS25_AlpinaOekonom">Alle Infos auf GitHub</a>. Inoffizieller Fan-Mod, kostenlos und ohne Gewähr. Kein Produkt von GIANTS Software.</footer>
+</main>
+<script>
+// Starts the small file at once and swaps to the full-quality file (stored in pieces) when it has arrived.
+const TEILE = 6, film = document.getElementById('film'), start = document.getElementById('start'), meldung = document.getElementById('status');
+let geladen = false;
+async function voll() {
+  if (geladen || !TEILE || (navigator.connection && navigator.connection.saveData)) return;
+  geladen = true;
+  try {
+    let fertig = 0; meldung.textContent = 'Volle Qualität lädt …';
+    const teile = await Promise.all(Array.from({ length: TEILE }, async (_, i) => {
+      const r = await fetch('film/trailer-hd.' + (i + 1) + '.bin'); if (!r.ok) throw new Error(r.status);
+      const b = await r.arrayBuffer(); meldung.textContent = 'Volle Qualität lädt … ' + Math.round(++fertig / TEILE * 100) + ' %'; return b;
+    }));
+    const url = URL.createObjectURL(new Blob(teile, { type: 'video/mp4' })), zeit = film.currentTime, lief = !film.paused && !film.ended;
+    film.addEventListener('loadedmetadata', () => { film.currentTime = zeit; if (lief) film.play().catch(() => {}); meldung.textContent = 'Volle Qualität: ' + film.videoWidth + ' × ' + film.videoHeight; }, { once: true });
+    film.src = url;
+  } catch (e) { meldung.textContent = ''; }
+}
+start.addEventListener('click', () => { film.play(); });
+film.addEventListener('play', () => { start.hidden = true; voll(); });
+</script>
+</body>
+</html>
