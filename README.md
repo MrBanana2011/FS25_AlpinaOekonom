@@ -43,9 +43,9 @@ https://github.com/user-attachments/assets/49c16f62-c94f-4fc2-9ee4-26682c4d675f
   </tr>
 </table>
 
-- **50 PS** aus einem luftgekühlten Vierzylinder, 5 Vorwärtsgänge und 1 Rückwärtsgang
+- **120 PS** verstärkt oder **50 PS** wie im Original, luftgekühlter Vierzylinder, 5 Vorwärtsgänge und 1 Rückwärtsgang
 - **30 km/h** Höchstgeschwindigkeit, wie es sich für sein Alter gehört
-- **Hydraulik und Zapfwelle** mit beweglichen Hubarmen, dazu Anhängerkupplung und Zugpendel
+- **Hydraulik und Zapfwelle** im Shop wählbar: hinten, hinten und vorne oder nur eines davon, dazu Anhängerkupplung und Zugpendel
 - **Anlasser und Motor klingen wie das Original**, aufgenommen an einem echten Oekonom
 - **Zwei Mitfahrersitze** auf den Kotflügeln, im Mehrspieler nutzbar
 - **Bewegte Details**: Lenkrad, Pedale, Zündschlüssel, Spiegel, Licht und Blinker
@@ -77,7 +77,7 @@ https://github.com/user-attachments/assets/49c16f62-c94f-4fc2-9ee4-26682c4d675f
 
 <img src="docs/kuhn.jpg" alt="Alpina Oekonom mit dem Mähwerk KUHN GMD 3123 F" width="100%">
 
-Von den Mähwerken aus dem Grundspiel passt nur das **KUHN GMD 3123 F** (3,1 m, 13 500 €). Es hängt hinten am Traktor. Der Shop empfiehlt dafür 60 PS, der Oekonom hat 50 PS.
+Das **KUHN GMD 3123 F** aus dem Grundspiel (3,1 m, 13 500 €) hängt hinten am Traktor. Der Shop empfiehlt dafür 60 PS, nimm also den verstärkten Motor mit 120 PS.
 
 ## Installation
 
@@ -122,7 +122,7 @@ Was sich in welcher Version geändert hat, steht im [Änderungsverlauf](CHANGELO
 
 ## English
 
-A small Swiss tractor from 1955 with four matching haymaking tools for Farming Simulator 25: drum mower, tedder, wheel rake and loader wagon. 50 hp, 30 km/h, rear hydraulics, PTO, original engine sound and two passenger seats.
+A small Swiss tractor from 1955 with four matching haymaking tools for Farming Simulator 25: drum mower, tedder, wheel rake and loader wagon. 120 hp (or the original 50 hp), 30 km/h, rear and front hydraulics, PTO, original engine sound and two passenger seats.
 
 **Install:** download [FS25_AlpinaOekonom.zip](https://github.com/MrBanana2011/FS25_AlpinaOekonom/releases/latest/download/FS25_AlpinaOekonom.zip), do not unpack it, and put it into `Documents\My Games\FarmingSimulator2025\mods`. PC and Mac only.
 
